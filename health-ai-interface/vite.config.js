@@ -1,13 +1,14 @@
+
+
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// https://vite.dev/config/
+// https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [
-    react({
-      babel: {
-        plugins: [['babel-plugin-react-compiler']],
-      },
-    }),
-  ],
+  plugins: [react()],
+  build: {
+    rollupOptions: {
+      external: ['fs', 'path', 'os'], // ✅ ignore Node-only modules
+    },
+  },
 })
