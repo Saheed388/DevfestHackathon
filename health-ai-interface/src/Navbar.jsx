@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { FaHospital, FaBars, FaTimes } from "react-icons/fa";
+// import { FaHospital, FaBars, FaTimes } from "react-icons/fa";
 import "./Navbar.css";
 
 // Simple GroupMembersModal component
@@ -33,7 +33,7 @@ function Navbar() {
       <nav className="navbar">
         {/* Logo */}
         <div className="navbar-logo" onClick={() => window.location.href = "/"}>
-          <FaHospital size={30} />
+          {/* <FaHospital size={30} /> */}
         </div>
 
         {/* Title */}
@@ -54,7 +54,7 @@ function Navbar() {
 
         {/* Hamburger */}
         <div className="mobile-menu-icon" onClick={toggleMobileMenu}>
-          {isMobileMenuOpen ? <FaTimes size={25} /> : <FaBars size={25} />}
+          {/* /* {isMobileMenuOpen ? <FaTimes size={25} /> : <FaBars size={25} />} */ */}
         </div>
       </nav>
 
