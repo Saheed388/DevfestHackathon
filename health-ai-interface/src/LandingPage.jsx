@@ -3,8 +3,8 @@ import { useNavigate } from "react-router-dom";
 import "./LandingPage.css";
 import { FaUserTie, FaRobot, FaWhatsapp } from "react-icons/fa";
 import ChatModal from "./ChatModel"; // make sure path is correct
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faChartSimple } from '@fortawesome/free-solid-svg-icons';
+import { FaChartBar } from "react-icons/fa";
+
 
 function LandingPage() {
   const navigate = useNavigate();
@@ -29,7 +29,7 @@ function LandingPage() {
         <div className="icon-links">
           {/* Navigate to Dashboard */}
           <div className="icon-item" onClick={() => navigate("/dashboard")}>
-            <FontAwesomeIcon icon={faChartSimple}  className="icon" />
+           <FaChartBar className="icon" />
             <span>Analytics</span>
           </div>
 
