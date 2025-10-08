@@ -6,11 +6,11 @@ export default defineConfig({
   build: {
     rollupOptions: {
       external: [
-        "react-icons",
+        // "react-icons",
         "@fortawesome/react-fontawesome",
         "@fortawesome/free-solid-svg-icons",
         // "react", // Add these to externalize React and other dependencies
-        "react-dom",
+        // "react-dom",
         "react-icons/fa",
         // Add any other modules causing errors here
       ],
