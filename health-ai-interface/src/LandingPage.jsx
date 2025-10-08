@@ -1,10 +1,12 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./LandingPage.css";
-import { FaUserTie, FaRobot, FaWhatsapp } from "react-icons/fa";
 import ChatModal from "./ChatModel"; // make sure path is correct
-import { FaChartBar } from "react-icons/fa";
 
+// 🧩 Replaced Font Awesome icons with MUI icons
+import BarChartIcon from "@mui/icons-material/BarChart";
+import SmartToyIcon from "@mui/icons-material/SmartToy";
+import WhatsAppIcon from "@mui/icons-material/WhatsApp";
 
 function LandingPage() {
   const navigate = useNavigate();
@@ -29,13 +31,13 @@ function LandingPage() {
         <div className="icon-links">
           {/* Navigate to Dashboard */}
           <div className="icon-item" onClick={() => navigate("/dashboard")}>
-           <FaChartBar className="icon" />
+            <BarChartIcon className="icon" />
             <span>Analytics</span>
           </div>
 
           {/* Open Chat Modal */}
           <div className="icon-item" onClick={handleOpenChat}>
-            <FaRobot className="icon" />
+            <SmartToyIcon className="icon" />
             <span>Chat with AI</span>
           </div>
 
@@ -49,7 +51,7 @@ function LandingPage() {
               )
             }
           >
-            <FaWhatsapp className="icon whatsapp" />
+            <WhatsAppIcon className="icon whatsapp" />
             <span>Chat on WhatsApp</span>
           </div>
         </div>

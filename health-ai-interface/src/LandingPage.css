@@ -146,3 +146,12 @@ button:hover {
   font-size: 16px;
   transition: all 0.3s ease;
 }
+
+
+.icon {
+  font-size: 50px !important; /* make icons larger */
+}
+
+.icon.whatsapp {
+  color: #25D366; /* optional WhatsApp green */
+}
