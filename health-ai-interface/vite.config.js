@@ -11,7 +11,7 @@ export default defineConfig({
         "@fortawesome/free-solid-svg-icons",
         // "react", // Add these to externalize React and other dependencies
         // "react-dom",
-        "react-icons/fa",
+        // "react-icons/fa",
         // Add any other modules causing errors here
       ],
     },
