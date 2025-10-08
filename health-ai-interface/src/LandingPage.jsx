@@ -19,7 +19,7 @@ function LandingPage() {
     <div className="landing-page">
       <div className="container">
         <div className="minicontainer">
-          <h1>AI for Smarter Primary Health Care in Africa</h1>
+          <h1>Empowering African Primary Healthcare Through Data, Intelligence, and Innovation</h1>
           <p>
             Empowering primary health care with AI-driven insights,
             predictive dashboards, and intelligent decision-support tools
