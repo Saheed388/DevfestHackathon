@@ -21,10 +21,7 @@ function LandingPage() {
         <div className="minicontainer">
           <h1>Empowering African Primary Healthcare Through Data, Intelligence, and Innovation</h1>
           <p>
-            Empowering primary health care with AI-driven insights,
-            predictive dashboards, and intelligent decision-support tools
-            that help policymakers identify where to build PHCs,
-            allocate resources effectively, and enhance access to healthcare across Africa.
+            Driving smarter primary healthcare in Africa with AI insights and predictive tools that help plan PHC locations, allocate resources, and improve access for communities.
           </p>
         </div>
 
