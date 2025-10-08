@@ -3,6 +3,7 @@ import { Routes, Route } from "react-router-dom";
 import LandingPage from "./LandingPage";
 import Dashboard from "./Dashboard";
 import Navbar from "./Navbar";
+import Footer from "./Footer"
 
 function App() {
   return (
@@ -14,6 +15,7 @@ function App() {
         <Route path="/dashboard" element={<Dashboard />} />
         {/* <Route path="/group-members" element={<GroupMembers />} /> */}
       </Routes>
+      <Footer/>
     </>
   );
 }
