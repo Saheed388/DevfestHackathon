@@ -5,15 +5,14 @@ export default defineConfig({
   plugins: [react()],
   build: {
     rollupOptions: {
-      // Add these to silence Rollup’s externalization error
       external: [
         "react-icons",
         "@fortawesome/react-fontawesome",
-        "@fortawesome/free-solid-svg-icons"
+        "@fortawesome/free-solid-svg-icons",
+        "react", // Add these to externalize React and other dependencies
+        "react-dom",
+        // Add any other modules causing errors here
       ],
     },
   },
 });
-
-
-
