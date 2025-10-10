@@ -1,0 +1,9 @@
+email:
+  smtp_user: "scholarekundayo@gmail.com"
+  smtp_pass: "mtxfqeqgyfuoegpt"
+  smtp_server: "smtp.gmail.com"
+  smtp_port: 587
+  from: "scholarekundayo@gmail.com"
+  to:
+    - "saheedjimoh338@gmail.com"
+    - "scholarekundayo@gmail.com"

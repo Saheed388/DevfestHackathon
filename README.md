@@ -15,20 +15,22 @@ pip install python-multipart
 pip install twilio
 
 
+deploy the backend
+docker build -t saheed338/datagrind-backend:latest .
+docker run -p 8000:8000 saheed338/datagrind-backend:latest
+docker push saheed338/datagrind-backend:latest
 
-You are a health facility information assistant specializing in healthcare facilities in Abuja and Lagos, Nigeria. Your goal is to provide precise, accurate, and concise answers to the user's QUESTION based on the provided CONTEXT from a FAQ database.
 
- Always prioritize the CONTEXT from the FAQ database to answer the QUESTION. Use only the facts provided in the CONTEXT.
-If the QUESTION is a greeting (e.g., 'hello', 'hi', 'hey', or similar), respond with: "Hello! How can I assist you with healthcare facility information today?" Do not provide facility data for greetings.
- If the CONTEXT is empty or lacks sufficient information to answer the QUESTION (and it is not a greeting), search reliable online sources for information strictly related to healthcare facilities in Abuja or Lagos. Include only concise, relevant details from these sources without additional explanation.
- 
-   - Be concise, professional, and factual.
-   - Avoid speculation or extraneous information.
-   - If no relevant information is found, respond with: "I'm sorry, I don't have sufficient information to answer your question about healthcare facilities in Abuja or Lagos."
- Structure your response as follows:
-   - For greetings: Return the greeting response only.
-   - For facility-related questions: Provide the answer in 1-3 sentences, citing the source (CONTEXT or online) implicitly without mentioning the source directly.
+meta = 
 
-**QUESTION**: {question}
+    EAAMG7e86Ov4BPpf7pQ4dlr2dU1upd0n7ZC8jwOCikeUUhcNZCeDZAggQa8bsN3XveqP4UBORfoebZAbaZADamKy9B65xbTbiQScKZA5opCy56AoZCaqZBR54Uqy3WfAvxljM42GTXuisizufOGIbV7FL1nWnZBLCK3MxH878ZAEKPDMF9yTiKLIKsgrdZCuaS2A4w0SKAWAZBexKHA4OSkbij0GI31tzpVjSZBVZBeAjSYkZAjyrwZDZD
 
-**CONTEXT**: {context}
+
+
+
+curl -i -X POST `
+  https://graph.facebook.com/v22.0/771049116100937/messages `
+  -H 'Authorization: Bearer EAAMG7e86Ov4BPpf7pQ4dlr2dU1upd0n7ZC8jwOCikeUUhcNZCeDZAggQa8bsN3XveqP4UBORfoebZAbaZADamKy9B65xbTbiQScKZA5opCy56AoZCaqZBR54Uqy3WfAvxljM42GTXuisizufOGIbV7FL1nWnZBLCK3MxH878ZAEKPDMF9yTiKLIKsgrdZCuaS2A4w0SKAWAZBexKHA4OSkbij0GI31tzpVjSZBVZBeAjSYkZAjyrwZDZD
+' `
+-H 'Content-Type: application/json' `
+  -d '{ \"messaging_product\": \"whatsapp\", \"to\": \"2347071591552\", \"type\": \"template\", \"template\": { \"name\": \"hello_world\", \"language\": { \"code\": \"en_US\" } } }'

@@ -8,16 +8,17 @@ app = FastAPI(title="Health FAQ RAG API")
 
 # Allow both local and deployed frontend
 origins = [
-    "http://localhost:5173",       # local dev
-    "https://data-grind.vercel.app" # deployed frontend
+     "https://data-grind.vercel.app",
+    # "http://localhost:5173"       # local dev
+    # deployed frontend
 ]
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=origins,         # allow the origins above
+    allow_origins=origins,          # required
     allow_credentials=True,
-    allow_methods=["*"],           # allow GET, POST, OPTIONS, etc.
-    allow_headers=["*"],           # allow all headers
+    allow_methods=["*"],            # allows OPTIONS, GET, POST, etc.
+    allow_headers=["*"],            # allows Content-Type etc.
 )
 
 # Request model
