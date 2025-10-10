@@ -87,6 +87,8 @@ function TotalStaffByRegion() {
         background: "transparent",
       }}
     >
+
+        
       <Plot
         data={[
           {

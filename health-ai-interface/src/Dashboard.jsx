@@ -6,6 +6,7 @@ import TopStatesBarChart from "./TopStatesBarChart";
 import ButtomTenFacilities from "./ButtomTenFacilities";
 import StaffStrengthByRegion from "./StaffStrengthByRegion";
 import TotalStaffByRegion from "./TotalStaffByRegion";
+import Card from "./DashboardCard";
 
 function Dashboard() {
   const phcImages = [
@@ -24,6 +25,11 @@ function Dashboard() {
         {phcImages.concat(phcImages).map((img, index) => (
           <img key={index} src={img} alt={`phc-${index}`} className="phc-image" />
         ))}
+      </div>
+
+      <div className="card-container">
+
+        <Card/>
       </div>
 
       {/* Dashboard row layout */}
