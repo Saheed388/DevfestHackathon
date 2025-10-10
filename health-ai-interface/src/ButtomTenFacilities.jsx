@@ -55,7 +55,7 @@ function ButtomTenFacilities() {
         width: "65%",
         position: "relative",
         padding: "0px",
-        right: "40px",
+        right: "50px",
         top: "-100px",
       }}
     >
