@@ -49,7 +49,7 @@ function TopStatesBarChart() {
   }
 
   return (
-    <div
+    <div facility-dashboard
       style={{
         width: "65%",
         position: "relative",

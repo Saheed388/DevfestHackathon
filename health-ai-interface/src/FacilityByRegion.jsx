@@ -29,7 +29,7 @@ function FacilityByRegion() {
   }, []);
 
   return (
-    <div className="container" style={{
+    <div className="facility-dashboard" style={{
         width: "65%",
         position: "relative",
         padding: "0px",

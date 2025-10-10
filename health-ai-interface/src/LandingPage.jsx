@@ -19,7 +19,7 @@ function LandingPage() {
   return (
         
     <div className="landing-page">
-      <div className="container">
+      <div className="landing-container">
         <div className="minicontainer">
           <h1>Empowering African Primary Healthcare Through Data, Intelligence, and Innovation</h1>
           <p>

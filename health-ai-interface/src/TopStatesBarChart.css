@@ -1,0 +1,21 @@
+.charts-container {
+  display: flex;
+  justify-content: space-between;
+  width: 90%;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.chart-wrapper {
+  flex: 1;
+  margin: 0 10px;
+}
+
+@media (max-width: 768px) {
+  .charts-container {
+    flex-direction: column;
+  }
+  .chart-wrapper {
+    margin: 20px 0;
+  }
+}
