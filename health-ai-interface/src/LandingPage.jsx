@@ -1,29 +1,31 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./LandingPage.css";
-import ChatModal from "./ChatModel"; // make sure path is correct
+import ChatModal from "./ChatModel"; // ✅ ensure correct path
 
-// 🧩 Replaced Font Awesome icons with MUI icons
+// 🧩 Icons
 import BarChartIcon from "@mui/icons-material/BarChart";
 import SmartToyIcon from "@mui/icons-material/SmartToy";
 import WhatsAppIcon from "@mui/icons-material/WhatsApp";
-import Dashboard from "./Dashboard";
 
 function LandingPage() {
   const navigate = useNavigate();
   const [showChatModal, setShowChatModal] = useState(false);
+  const [showWarning, setShowWarning] = useState(false);
 
-  const handleOpenChat = () => setShowChatModal(true);
   const handleCloseChat = () => setShowChatModal(false);
+  const handleOpenChat = () => setShowWarning(true);
 
   return (
-        
     <div className="landing-page">
       <div className="landing-container">
         <div className="minicontainer">
-          <h1>Empowering African Primary Healthcare Through Data, Intelligence, and Innovation</h1>
+          <h1>
+            Empowering African Primary Healthcare Through Data, Intelligence, and Innovation
+          </h1>
           <p>
-            Driving smarter primary healthcare in Africa with AI insights and predictive tools that help plan PHC locations, allocate resources, and improve access for communities.
+            Driving smarter primary healthcare in Africa with AI insights and predictive tools
+            that help plan PHC locations, allocate resources, and improve access for communities.
           </p>
         </div>
 
@@ -51,11 +53,43 @@ function LandingPage() {
             }
           >
             <WhatsAppIcon className="icon whatsapp" />
-            <span>Chat on WhatsApp</span>
+            <span>Chat AI on WhatsApp</span>
           </div>
         </div>
 
-        {/* Render Chat Modal */}
+        {/* ⚠️ Warning Modal - styled like ChatModal */}
+        {showWarning && (
+          <div className="modal-overlay">
+            <div className="modal-box">
+              <h2>Server Sleeping 😴</h2>
+              <p>
+                You may likely get a timeout error because this project is hosted on a free Render
+                server.
+              </p>
+              <p>
+                Please try <b>3–4 times</b> to wake the server — once it’s awake, everything will
+                work fine .
+              </p>
+
+              <div className="modal-buttons">
+                <button
+                  className="continue"
+                  onClick={() => {
+                    setShowWarning(false);
+                    setShowChatModal(true);
+                  }}
+                >
+                  Continue to Chat
+                </button>
+                <button className="cancel" onClick={() => setShowWarning(false)}>
+                  Cancel
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* 🧠 Chat Modal */}
         {showChatModal && <ChatModal onClose={handleCloseChat} />}
       </div>
     </div>

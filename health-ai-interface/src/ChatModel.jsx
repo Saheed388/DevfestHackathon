@@ -143,7 +143,7 @@ export default function ChatModal({ onClose }) {
             onChange={(e) => setInput(e.target.value)}
             disabled={loading}
           />
-          <button className="send-btn" type="submit" disabled={loading || !input.trim()}>
+          <button className="send-btn" style={{backgroundColor:"#006d77" }} type="submit" disabled={loading || !input.trim()}>
             {loading ? "..." : "Send"}
           </button>
         </form>
