@@ -88,7 +88,7 @@ function ButtomTenFacilities() {
             backgroundColor: "#fff",
             fontWeight: "500",
             position: "absolute",
-            left: "40px",
+            left: "30px",
             top: "-35px",
             zIndex: 20,
           }}
@@ -117,7 +117,7 @@ function ButtomTenFacilities() {
           },
         ]}
         layout={{
-          width: 500,
+          width: 450,
           height: 300,
           xaxis: { title: selectedColumn, tickangle: -30 },
           yaxis: { title: "Number of PHCs" },

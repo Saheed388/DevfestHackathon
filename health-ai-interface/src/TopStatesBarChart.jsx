@@ -54,7 +54,7 @@ function TopStatesBarChart() {
         width: "65%",
         position: "relative",
         padding: "0px",
-        right: "50px",
+        right: "40px",
         top: "-100px",
       }}
     >
@@ -79,7 +79,7 @@ function TopStatesBarChart() {
             backgroundColor: "#fff",
             fontWeight: "500",
             position: "absolute",
-            left: "40px",
+            left: "20px",
             top: "-35px"
           }}
         >
@@ -107,7 +107,7 @@ function TopStatesBarChart() {
           },
         ]}
         layout={{
-          width: 500,
+          width: 450,
           height: 300,
           xaxis: { title: selectedColumn, tickangle: -30 },
           yaxis: { title: "Number of PHCs" },
