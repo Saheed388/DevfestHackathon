@@ -7,6 +7,7 @@ import ChatModal from "./ChatModel"; // make sure path is correct
 import BarChartIcon from "@mui/icons-material/BarChart";
 import SmartToyIcon from "@mui/icons-material/SmartToy";
 import WhatsAppIcon from "@mui/icons-material/WhatsApp";
+import Dashboard from "./Dashboard";
 
 function LandingPage() {
   const navigate = useNavigate();
@@ -16,6 +17,7 @@ function LandingPage() {
   const handleCloseChat = () => setShowChatModal(false);
 
   return (
+        
     <div className="landing-page">
       <div className="container">
         <div className="minicontainer">

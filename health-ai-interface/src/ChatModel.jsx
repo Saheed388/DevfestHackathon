@@ -31,6 +31,8 @@ export default function ChatModal({ onClose }) {
     setInput("");
     setLoading(true);
 
+    
+
     try {
       const resp = await fetch("https://datagrind-backend-latest.onrender.com/search", {
         method: "POST",
@@ -109,7 +111,7 @@ export default function ChatModal({ onClose }) {
     <div className="modal-backdrop" role="dialog" aria-modal="true">
       <div className="chat-modal">
         <div className="chat-header">
-          <div>AI Chat</div>
+          <div>Ask PHC AI</div>
           <button className="close-btn" onClick={onClose}>✕</button>
         </div>
 

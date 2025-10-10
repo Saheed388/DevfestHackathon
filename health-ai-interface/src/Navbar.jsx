@@ -9,7 +9,7 @@ function GroupMembersModal({ onClose }) {
   return (
     <div className="modal-overlay">
       <div className="modal-content">
-        <h2>Group Members</h2>
+        <h2>Team</h2>
         <ul>
           <li>Jimoh Saheed Tunde</li>
           <li>Isah Abdul 2</li>

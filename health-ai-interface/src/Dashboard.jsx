@@ -1,14 +1,54 @@
-import { useState } from 'react'
-import './App.css'
+import React from "react";
+import "./Dashboard.css";
+import FacilityDashboard from "./FacilityDashboard";
+import FacilityByRegion from "./FacilityByRegion";
+import TopStatesBarChart from "./TopStatesBarChart";
+import ButtomTenFacilities from "./ButtomTenFacilities";
 
 function Dashboard() {
-  // const [count, setCount] = useState(0)
+  const phcImages = [
+    "/phc1.jpg",
+    "/phc2.jpg",
+    "/phc3.jpg",
+    "/phc4.jpg",
+    "/phc5.jpg",
+    "/phc6.jpg",
+  ];
 
   return (
-    <div>
-      
+    <div className="dashboard-container">
+      {/* Moving PHC image banner */}
+      <div className="phc-slider">
+        {phcImages.concat(phcImages).map((img, index) => (
+          <img key={index} src={img} alt={`phc-${index}`} className="phc-image" />
+        ))}
+      </div>
+
+      {/* Dashboard row layout */}
+      <div className="charts-row">
+        <div className="chart-card">
+          <h3>Operational vs Non-Operational PHCs</h3>
+          <FacilityDashboard />
+        </div>
+
+        <div className="chart-card">
+          <h3>Facility Distribution by Region</h3>
+          <FacilityByRegion />
+        </div>
+
+        <div className="chart-card">
+          <h3>Top 10 States by PHC Count</h3>
+          <TopStatesBarChart />
+        </div>
+
+      <div className="chart-card">
+          <h3>Top 10 States with Least PHC </h3>
+          <ButtomTenFacilities />
+        </div>
+
+      </div>
     </div>
-  )
+  );
 }
 
-export default Dashboard
+export default Dashboard;
