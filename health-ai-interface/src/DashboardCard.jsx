@@ -50,13 +50,13 @@ function DashboardCard() {
   );
 
   // ✅ Extract dynamic options
-  const uniqueRegions = ["All", ...new Set(rawData.map((r) => r.Region))];
+  const uniqueRegions = ["Region", ...new Set(rawData.map((r) => r.Region))];
   const uniqueStates = [
-    "All",
+    "State",
     ...new Set(rawData.filter((r) => region === "All" || r.Region === region).map((r) => r.State)),
   ];
   const uniqueLgas = [
-    "All",
+    "LGA",
     ...new Set(rawData.filter((r) => state === "All" || r.State === state).map((r) => r.LGA)),
   ];
 
