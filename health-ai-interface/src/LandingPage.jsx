@@ -67,7 +67,7 @@ function LandingPage() {
                 server.
               </p>
               <p>
-                Please try <b>3–4 times</b> to wake the server — once it’s awake, everything will
+                Please try <b>2–3 times</b> to wake the server — once it’s awake, everything will
                 work fine .
               </p>
 
