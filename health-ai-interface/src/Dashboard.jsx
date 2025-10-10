@@ -4,6 +4,8 @@ import FacilityDashboard from "./FacilityDashboard";
 import FacilityByRegion from "./FacilityByRegion";
 import TopStatesBarChart from "./TopStatesBarChart";
 import ButtomTenFacilities from "./ButtomTenFacilities";
+import StaffStrengthByRegion from "./StaffStrengthByRegion";
+import TotalStaffByRegion from "./TotalStaffByRegion";
 
 function Dashboard() {
   const phcImages = [
@@ -44,6 +46,16 @@ function Dashboard() {
       <div className="chart-card">
           <h3>Top 10 States with Least PHC </h3>
           <ButtomTenFacilities />
+        </div>
+
+      <div className="chart-card">
+          <h3>TStaff Strength Distribution by Region </h3>
+          <StaffStrengthByRegion />
+        </div>
+
+       <div className="chart-card">
+          <h3>Total Staff Count by Region </h3>
+          <TotalStaffByRegion />
         </div>
 
       </div>
