@@ -89,7 +89,7 @@ function ButtomTenFacilities() {
             fontWeight: "500",
             position: "absolute",
             left: "30px",
-            top: "-35px",
+            top: "-42px",
             zIndex: 20,
           }}
         >

@@ -10,7 +10,19 @@ function TotalStaffByRegion() {
       download: true,
       header: true,
       complete: (result) => {
-        const data = result.data;
+        console.log("CSV Loaded:", result.data.slice(0, 5));
+        const data = result.data.filter((row) => {
+          const region = row["Region"]?.toString().trim().toLowerCase();
+          // Filter out invalid region names
+          return (
+            region &&
+            region !== "unknown" &&
+            region !== "n/a" &&
+            region !== "none" &&
+            region !== "nil" &&
+            region !== "-"
+          );
+        });
         processData(data);
       },
     });
@@ -45,12 +57,18 @@ function TotalStaffByRegion() {
     const regionTotals = {};
 
     data.forEach((row) => {
-      const region = row["Region"]?.trim() || "Unknown";
+      const region = row["Region"]?.toString().trim();
+      if (!region) return; // Skip invalid regions
+
       if (!regionTotals[region]) regionTotals[region] = 0;
 
       // Sum up all numeric staff columns for this row
       staffColumns.forEach((col) => {
-        const value = parseFloat(row[col]) || 0;
+        const rawValue = row[col];
+        const value =
+          typeof rawValue === "string"
+            ? parseFloat(rawValue.replace(/,/g, "")) || 0
+            : parseFloat(rawValue) || 0;
         regionTotals[region] += value;
       });
     });
@@ -87,8 +105,6 @@ function TotalStaffByRegion() {
         background: "transparent",
       }}
     >
-
-        
       <Plot
         data={[
           {

@@ -80,7 +80,7 @@ function TopStatesBarChart() {
             fontWeight: "500",
             position: "absolute",
             left: "20px",
-            top: "-35px"
+            top: "-42px"
           }}
         >
           <option value="State">State</option>

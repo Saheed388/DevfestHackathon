@@ -16,16 +16,24 @@ function Dashboard() {
     "/phc4.jpg",
     "/phc5.jpg",
     "/phc6.jpg",
+    "/phc7.jpg",
+    "/phc8.jpg",
+    "/phc9.jpg",
+    "/phc10.jpg",
   ];
 
   return (
     <div className="dashboard-container">
       {/* Moving PHC image banner */}
+      <div className="phc-slider-container">
       <div className="phc-slider">
-        {phcImages.concat(phcImages).map((img, index) => (
+        {/* Duplicate the images twice for perfect looping */}
+        {phcImages.concat(phcImages, phcImages).map((img, index) => (
           <img key={index} src={img} alt={`phc-${index}`} className="phc-image" />
         ))}
       </div>
+    </div>
+
 
       <div className="card-container">
 
@@ -45,17 +53,17 @@ function Dashboard() {
         </div>
 
         <div className="chart-card">
-          <h3>Top 10 States by PHC Count</h3>
+          <h3>Top 10 Locations with the Most PHCs</h3>
           <TopStatesBarChart />
         </div>
 
       <div className="chart-card">
-          <h3>Top 10 States with Least PHC </h3>
+          <h3>Top 10 locations with Least PHC </h3>
           <ButtomTenFacilities />
         </div>
 
       <div className="chart-card">
-          <h3>TStaff Strength Distribution by Region </h3>
+          <h3>Staff Strength Distribution by Region </h3>
           <StaffStrengthByRegion />
         </div>
 

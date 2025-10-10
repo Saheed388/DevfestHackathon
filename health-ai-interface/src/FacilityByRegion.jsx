@@ -11,11 +11,25 @@ function FacilityByRegion() {
       download: true,
       header: true,
       complete: (result) => {
-        const data = result.data;
+        console.log("CSV Loaded:", result.data.slice(0, 5));
 
+        const data = result.data.filter((row) => {
+          const region = row.Region?.toString().trim().toLowerCase();
+          // Remove rows with invalid or empty region
+          return (
+            region &&
+            region !== "unknown" &&
+            region !== "n/a" &&
+            region !== "none" &&
+            region !== "nil" &&
+            region !== "-"
+          );
+        });
+
+        // Group by region
         const grouped = {};
         data.forEach((row) => {
-          const region = row.Region || "Unknown";
+          const region = row.Region?.toString().trim();
           if (!grouped[region]) grouped[region] = 0;
           grouped[region]++;
         });
@@ -23,23 +37,23 @@ function FacilityByRegion() {
         const labels = Object.keys(grouped);
         const values = Object.values(grouped);
 
+        console.log("Filtered Regions:", labels);
         setChartData({ labels, values });
       },
     });
   }, []);
 
   return (
-    <div className="facility-dashboard" style={{
+    <div
+      className="facility-dashboard"
+      style={{
         width: "65%",
         position: "relative",
         padding: "0px",
         right: "40px",
         top: "-100px",
-      }}>
-      {/* <h5 className="title">
-        Facility Distribution by Region
-      </h5> */}
-
+      }}
+    >
       {chartData.labels ? (
         <Plot
           data={[
@@ -57,38 +71,36 @@ function FacilityByRegion() {
             },
           ]}
           layout={{
-      showlegend: true,
-      paper_bgcolor: "rgba(0,0,0,0)",
-      plot_bgcolor: "rgba(0,0,0,0)",
-      width: 400,
-      height: 400,
-      transition: {
-        duration: 500,
-        easing: "cubic-in-out",
-      },
-      annotations: [
-        {
-          text: "Facilities",
-          x: 0.5,
-          y: 0.5,
-          font: { size: 8 },
-          showarrow: false,
-        },
-      ],
-      legend: {
-        x: 1,              // Moves legend to the right of chart
-        y: 0.5,            // Vertically center legend
-        xanchor: "left",   // Anchor legend to left side
-        yanchor: "middle", // Anchor legend to middle for vertical centering
-        font: {
-          size: 10         // Smaller font for better fit
-        },
-        traceorder: "normal",
-        itemclick: false,  // Disable item click effects if needed
-        itemdoubleclick: false,
-      },
-    }}
-      config={{ responsive: true, displayModeBar: false }}
+            showlegend: true,
+            paper_bgcolor: "rgba(0,0,0,0)",
+            plot_bgcolor: "rgba(0,0,0,0)",
+            width: 400,
+            height: 400,
+            transition: {
+              duration: 500,
+              easing: "cubic-in-out",
+            },
+            annotations: [
+              {
+                text: "Facilities",
+                x: 0.5,
+                y: 0.5,
+                font: { size: 8 },
+                showarrow: false,
+              },
+            ],
+            legend: {
+              x: 1,
+              y: 0.5,
+              xanchor: "left",
+              yanchor: "middle",
+              font: { size: 10 },
+              traceorder: "normal",
+              itemclick: false,
+              itemdoubleclick: false,
+            },
+          }}
+          config={{ responsive: true, displayModeBar: false }}
         />
       ) : (
         <p className="loadingText">Loading data...</p>
