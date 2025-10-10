@@ -16,6 +16,14 @@
   flex-wrap: wrap; /* allows wrapping if many filters */
 }
 
+.filters select,
+  .filters input {
+  border-radius: 15px;
+  border: 1px solid #00BFA6;
+  padding: 5px 10px;
+  outline: none;
+}
+
 .cards {
   display: flex;
   gap: 20px;
