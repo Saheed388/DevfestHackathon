@@ -19,11 +19,11 @@ load_dotenv()
 
 # Initialize clients
 qdrant_client =  QdrantClient(
-    url="https://d6746f26-88f5-440d-8377-e351527d32f6.us-east4-0.gcp.cloud.qdrant.io:6333", 
-    api_key="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhY2Nlc3MiOiJtIn0.ReVEGUdPcHGWdlWC3pmMJMRFWv9IultubW8YDfcUnv8",
+    qdrant_url="https://d6746f26-88f5-440d-8377-e351527d32f6.us-east4-0.gcp.cloud.qdrant.io:6333", 
+    qdrant_api_key="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhY2Nlc3MiOiJtIn0.ReVEGUdPcHGWdlWC3pmMJMRFWv9IultubW8YDfcUnv8",
 )
 client = Groq(
-    api_key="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"
+    groq_api_key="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"
 )
 
 collection_name = "health-care-facility-rag"
