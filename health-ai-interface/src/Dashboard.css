@@ -47,11 +47,11 @@
   width: 100%;
 }
 
-.phc-slider {
+/* .phc-slider {
   display: flex;
   width: max-content;
   animation: scroll 30s linear infinite;
-}
+} */
 
 /* Each image */
 .phc-image {
@@ -62,15 +62,15 @@
   border-radius: 10px;
 }
 
-/* Seamless scrolling keyframes */
-@keyframes scroll {
+Seamless scrolling keyframes
+/* @keyframes scroll {
   0% {
     transform: translateX(0);
   }
   100% {
     transform: translateX(-50%);
   }
-}
+} */
 
 
 /* Dashboard layout for charts */

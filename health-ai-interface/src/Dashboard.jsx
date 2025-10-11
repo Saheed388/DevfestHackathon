@@ -7,6 +7,7 @@ import ButtomTenFacilities from "./ButtomTenFacilities";
 import StaffStrengthByRegion from "./StaffStrengthByRegion";
 import TotalStaffByRegion from "./TotalStaffByRegion";
 import Card from "./DashboardCard";
+import LookerDashboard from "./LookerDashboard";
 
 function Dashboard() {
   const phcImages = [
@@ -23,7 +24,7 @@ function Dashboard() {
   ];
 
   return (
-    <div className="dashboard-container">
+    <div className="dashboard-container" style={{backgroundColor: "#D3D3D3"}}>
       {/* Moving PHC image banner */}
       <div className="phc-slider-container">
       <div className="phc-slider">
@@ -37,40 +38,20 @@ function Dashboard() {
 
       <div className="card-container">
 
-        <Card/>
+        {/* <Card/> */}
       </div>
 
       {/* Dashboard row layout */}
       <div className="charts-row">
-        <div className="chart-card">
-          <h3>Operational vs Non-Operational PHCs</h3>
-          <FacilityDashboard />
-        </div>
 
-        <div className="chart-card">
-          <h3>Facility Distribution by Region</h3>
-          <FacilityByRegion />
-        </div>
+        <div style={{   width: "1000px",
+        height: "700px", // adjust this value
+        padding: "20px",
+        boxSizing: "border-box",
+        overflow: "hidden", }}>
+      <LookerDashboard />
+      </div>
 
-        <div className="chart-card">
-          <h3>Top 10 Locations with the Most PHCs</h3>
-          <TopStatesBarChart />
-        </div>
-
-      <div className="chart-card">
-          <h3>Top 10 locations with Least PHC </h3>
-          <ButtomTenFacilities />
-        </div>
-
-      <div className="chart-card">
-          <h3>Staff Strength Distribution by Region </h3>
-          <StaffStrengthByRegion />
-        </div>
-
-       <div className="chart-card">
-          <h3>Total Staff Count by Region </h3>
-          <TotalStaffByRegion />
-        </div>
 
       </div>
     </div>
