@@ -15,16 +15,24 @@ from fastembed import TextEmbedding
 EMBEDDING_DIMENSIONALITY = 512
 model_handle = "jinaai/jina-embeddings-v2-small-en"
 # Load environment variables
+from dotenv import load_dotenv
+from qdrant_client import QdrantClient
+from groq import Groq
+import os
+
+# Load environment variables from .env file
 load_dotenv()
 
 # Initialize clients
-qdrant_client =  QdrantClient(
-    qdrant_url="https://d6746f26-88f5-440d-8377-e351527d32f6.us-east4-0.gcp.cloud.qdrant.io:6333", 
-    qdrant_api_key="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhY2Nlc3MiOiJtIn0.ReVEGUdPcHGWdlWC3pmMJMRFWv9IultubW8YDfcUnv8",
+qdrant_client = QdrantClient(
+    url=os.getenv("QDRANT_URL"),
+    api_key=os.getenv("QDRANT_API_KEY")
 )
+
 client = Groq(
-    groq_api_key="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"
+    api_key=os.getenv("GROQ_API_KEY")
 )
+
 
 collection_name = "health-care-facility-rag"
 
