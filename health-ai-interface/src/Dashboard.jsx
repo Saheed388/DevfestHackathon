@@ -46,7 +46,7 @@ function Dashboard() {
       <div className="charts-row">
 
         <div style={{   width: "1000px",
-        height: "700px", 
+        height: "850px", 
         padding: "20px",
         boxSizing: "border-box",
         overflow: "hidden", }}>
