@@ -12,7 +12,7 @@ function GroupMembersModal({ onClose }) {
         <h2>Team</h2>
         <ul>
           <li>Jimoh Saheed Tunde</li>
-          <li>Isah Abdul 2</li>
+          <li> Isah Abdul-Azeez</li>
           <li>Shefiat Ololade Ajayi</li>
           <li>Ifeoluwa Adeniran</li>
         </ul>

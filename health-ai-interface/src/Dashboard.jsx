@@ -8,6 +8,7 @@ import StaffStrengthByRegion from "./StaffStrengthByRegion";
 import TotalStaffByRegion from "./TotalStaffByRegion";
 import Card from "./DashboardCard";
 import LookerDashboard from "./LookerDashboard";
+import MapComponent from "./MapComponent";
 
 function Dashboard() {
   const phcImages = [
@@ -45,11 +46,32 @@ function Dashboard() {
       <div className="charts-row">
 
         <div style={{   width: "1000px",
-        height: "700px", // adjust this value
+        height: "700px", 
         padding: "20px",
         boxSizing: "border-box",
         overflow: "hidden", }}>
+      <p className="map-title" style={{fontSize:"25px", 
+                            color:"#006d77", 
+                            textAlign: "center",
+                            fontWeight:"bold"}}>Nigeria Primary Healthcare Insights Dashboard.</p>
       <LookerDashboard />
+      </div>
+
+      <div className="map"
+      style={{
+          width: "1000px",
+          height: "600px",
+          marginTop: "40px",
+          borderTop: "3px solid #ccc",
+          boxShadow: "0 -4px 10px rgba(0, 0, 0, 0.1)",
+          overflow: "hidden",
+          backgroundColor: "#fff",
+          marginBottom: "40px"}}>
+        <p className="map-title" style={{fontSize:"25px", 
+                            color:"#006d77", 
+                            textAlign: "center",
+                            fontWeight:"bold"}}>Regional Health Forecast Dashboard for Lassa Fever across Nigeria.</p>
+          <MapComponent />
       </div>
 
 
